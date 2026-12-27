@@ -1,0 +1,3 @@
+qdisc netem 807f: root refcnt 13 limit 1000 loss 20% seed 13020228891711441582
+ Sent 2618 bytes 17 pkt (dropped 7, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0

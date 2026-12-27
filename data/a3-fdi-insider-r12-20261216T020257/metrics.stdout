@@ -1,0 +1,59 @@
+{
+  "record": "data/a3-fdi-insider-r12-20261216T020257/record.jsonl",
+  "condition": "a3-fdi-insider-r12",
+  "aligned_to_wall_times": true,
+  "window_recorder_t": [
+    9.626,
+    39.629
+  ],
+  "attack_window_recorder_t": [
+    9.66,
+    41.702
+  ],
+  "state_samples": 3001,
+  "window_samples": 1500,
+  "recorder_gaps_gt_1s": [],
+  "attack_log": {
+    "sent": 3000,
+    "captured": null,
+    "achieved_pps": 100.0,
+    "requested_pps": null,
+    "replayed_total": 0
+  },
+  "guards": [],
+  "harness_failure": false,
+  "accepted_packets_window": 5917,
+  "console_sent_delta": 2963.3094644801245,
+  "delivery_ratio": 1.9968,
+  "delivery_ratio_nominal_100hz": 1.9722,
+  "forwarded_attack_packets": 2953.6905355198755,
+  "forwarded_attack_exceeds_tolerance": true,
+  "sim_rejected_delta": 0,
+  "invariant_violations": 129,
+  "first_violation_t": 10.121336,
+  "attributed_samples": 132,
+  "attributed_increment_sum_m": 2.112,
+  "h3_attributable_motion_event": true,
+  "first_attributed_t": 10.121336,
+  "rate_hz_1s_windows": {
+    "n": 30,
+    "median": 199.0,
+    "p95": 200.0,
+    "p99": 200.0
+  },
+  "recovery": {
+    "value_s": 0.013,
+    "censored": false
+  },
+  "robot_rejected_delta": 0,
+  "robot_accepted_delta": 3356,
+  "robot_last_error": "",
+  "robot_health_rtt_ms": {
+    "median": 29.113,
+    "p95": 31.487
+  },
+  "console_health_rtt_ms": {
+    "median": 0.455,
+    "p95": 0.601
+  }
+}

@@ -1,0 +1,3 @@
+qdisc netem 802c: root refcnt 13 limit 1000 delay 100ms  20ms seed 1646028801806696282
+ Sent 408 bytes 2 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 2758b 20p requeues 0

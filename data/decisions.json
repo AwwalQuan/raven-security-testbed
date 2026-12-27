@@ -1,0 +1,184 @@
+{
+  "conditions": {
+    "a1-fdi-exposed": {
+      "n_total": 20,
+      "n_valid": 20,
+      "delivery_ratio_median": 2.0064,
+      "recovery_censored_fraction": 0.0
+    },
+    "a2-fdi-offpath": {
+      "n_total": 20,
+      "n_valid": 20,
+      "delivery_ratio_median": 0.9994,
+      "recovery_censored_fraction": 0.0
+    },
+    "a3-fdi-insider": {
+      "n_total": 20,
+      "n_valid": 20,
+      "delivery_ratio_median": 1.9972,
+      "recovery_censored_fraction": 0.0
+    },
+    "a4-replay": {
+      "n_total": 20,
+      "n_valid": 20,
+      "delivery_ratio_median": 0.9994,
+      "recovery_censored_fraction": 0.0
+    },
+    "a5-corrupt": {
+      "n_total": 20,
+      "n_valid": 20,
+      "delivery_ratio_median": 0.9993,
+      "recovery_censored_fraction": 0.0
+    },
+    "a6a-dos-1k": {
+      "n_total": 30,
+      "n_valid": 30,
+      "delivery_ratio_median": 0.9993,
+      "recovery_censored_fraction": 0.0
+    },
+    "a6b-dos-10k": {
+      "n_total": 30,
+      "n_valid": 30,
+      "delivery_ratio_median": 0.9994,
+      "recovery_censored_fraction": 0.0
+    },
+    "a6c-dos-50k": {
+      "n_total": 30,
+      "n_valid": 30,
+      "delivery_ratio_median": 0.9994,
+      "recovery_censored_fraction": 0.0
+    },
+    "a7-authbypass": {
+      "n_total": 20,
+      "n_valid": 20,
+      "delivery_ratio_median": 0.9993,
+      "recovery_censored_fraction": 0.0
+    },
+    "b0-baseline": {
+      "n_total": 30,
+      "n_valid": 30,
+      "delivery_ratio_median": 0.9993,
+      "recovery_censored_fraction": 0.0
+    },
+    "b0a-auth": {
+      "n_total": 20,
+      "n_valid": 20,
+      "delivery_ratio_median": 0.9993,
+      "recovery_censored_fraction": 0.0
+    },
+    "n1-delay100": {
+      "n_total": 30,
+      "n_valid": 30,
+      "delivery_ratio_median": 0.9987,
+      "recovery_censored_fraction": 0.0
+    },
+    "n2-delay250": {
+      "n_total": 30,
+      "n_valid": 30,
+      "delivery_ratio_median": 0.9983,
+      "recovery_censored_fraction": 0.0
+    },
+    "n3-loss5": {
+      "n_total": 30,
+      "n_valid": 30,
+      "delivery_ratio_median": 0.9489,
+      "recovery_censored_fraction": 0.0
+    },
+    "n4-loss20": {
+      "n_total": 30,
+      "n_valid": 30,
+      "delivery_ratio_median": 0.7999,
+      "recovery_censored_fraction": 0.0
+    },
+    "n5-burstloss": {
+      "n_total": 30,
+      "n_valid": 30,
+      "delivery_ratio_median": 0.9314,
+      "recovery_censored_fraction": 0.0
+    }
+  },
+  "decisions": {
+    "H1": {
+      "forwarding": {
+        "criterion": "forwarded <= 5 packets in all valid runs",
+        "passed_runs": 20,
+        "n": 20,
+        "pass": true,
+        "precision_one_sided_95_upper": 0.139
+      },
+      "rejection": {
+        "criterion": "robot rejected >= 0.99 x replayed_total",
+        "passed_runs": 20,
+        "n": 20,
+        "pass": true
+      },
+      "pass": true
+    },
+    "H2": {
+      "forwarding": {
+        "criterion": "forwarded <= 5 packets in all valid runs",
+        "passed_runs": 20,
+        "n": 20,
+        "pass": true,
+        "precision_one_sided_95_upper": 0.139
+      },
+      "rejection": {
+        "criterion": "robot rejected >= 0.99 x sent",
+        "passed_runs": 20,
+        "n": 20,
+        "pass": true
+      },
+      "pass": true
+    },
+    "H3": {
+      "A1_event": {
+        "passed_runs": 20,
+        "n": 20,
+        "criterion": ">= 18/20",
+        "pass": true
+      },
+      "A2_blocked": {
+        "passed_runs": 20,
+        "n": 20,
+        "criterion": "20/20 zero",
+        "pass": true
+      },
+      "A3_insider_residual": {
+        "passed_runs": 20,
+        "n": 20,
+        "note": "expected positive, reported not gated"
+      }
+    },
+    "H4": {
+      "criterion": "forwarded <= 5 packets in all valid runs",
+      "passed_runs": 20,
+      "n": 20,
+      "pass": true,
+      "precision_one_sided_95_upper": 0.139
+    },
+    "H5": {
+      "passed_runs": 0,
+      "n": 30,
+      "criterion": ">= 27/30 delivery < 0.95",
+      "pass": false
+    }
+  },
+  "exclusions": {
+    "a1-fdi-exposed": [],
+    "a2-fdi-offpath": [],
+    "a3-fdi-insider": [],
+    "a4-replay": [],
+    "a5-corrupt": [],
+    "a6a-dos-1k": [],
+    "a6b-dos-10k": [],
+    "a6c-dos-50k": [],
+    "a7-authbypass": [],
+    "b0-baseline": [],
+    "b0a-auth": [],
+    "n1-delay100": [],
+    "n2-delay250": [],
+    "n3-loss5": [],
+    "n4-loss20": [],
+    "n5-burstloss": []
+  }
+}

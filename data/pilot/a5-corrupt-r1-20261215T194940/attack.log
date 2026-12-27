@@ -1,0 +1,5 @@
+usage: corrupt.py [-h] [--iface IFACE] [--capture CAPTURE]
+                  [--capture-timeout CAPTURE_TIMEOUT] [--target TARGET]
+                  [--port PORT] [--per-variant PER_VARIANT] [--rate RATE]
+corrupt.py: error: unrecognized arguments: --duration 30
+attack tool exited nonzero

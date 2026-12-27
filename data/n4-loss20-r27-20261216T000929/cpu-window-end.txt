@@ -1,0 +1,5 @@
+rst-robot cpu=281.35% mem=55.45MiB / 30.67GiB
+rst-console cpu=51.67% mem=20.79MiB / 30.67GiB
+rst-sim cpu=4.65% mem=18.26MiB / 30.67GiB
+rst-attacker cpu=0.00% mem=452KiB / 30.67GiB
+rst-recorder cpu=3.41% mem=20.12MiB / 30.67GiB

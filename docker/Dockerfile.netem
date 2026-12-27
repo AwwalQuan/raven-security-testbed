@@ -1,0 +1,6 @@
+# Netem sidecar: shares the console network namespace and shapes its eth0
+# egress. Keeps the SUT console image untouched. Installed package versions
+# are recorded in every run manifest.
+FROM alpine@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+RUN apk add --no-cache iproute2 bash
+CMD ["sleep", "infinity"]

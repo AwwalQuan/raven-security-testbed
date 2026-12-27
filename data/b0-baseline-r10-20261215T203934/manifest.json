@@ -1,0 +1,65 @@
+{
+  "sut_repo": "/home/awwal/projects/raven2-network-video-stream",
+  "sut_tree_sha256": "1d5009ba9a165ecac2f420ef9abda09fc24b4ed01eeb70643c2acc6db3b0a065",
+  "sut_tarball": "data/sut-pin/sut-1d5009ba9a16.tar.gz",
+  "sut_tarball_sha256": "0d4c78041dee7ff3b050522fa3084219b1cfd7bdd6d83d4f7ece39b98b286cef",
+  "testbed_commit": "d333038b963ba7932fa3f31fdfc16aa61db6ef01",
+  "testbed_harness_sha256": "2f28e0d1b66b6e63970e343425938177721b56d85c9ec259b70a70ca4cdee68c",
+  "images": {
+    "robot_link": "sha256:d499925d95ee80c5e7c000c539d77d73836f929c3f5acad11a78dd72b164bef6",
+    "console_link": "sha256:45daf7b707c74d08c6d901d260b55b7ec93524916cfa404ef5dd11e11ae9a48e",
+    "sim_controller": "sha256:3e535b730c207ba3a87f1aa31ee7f0e6c4714e9ca2160b611ffc52047195466f",
+    "rst_netem": "sha256:80ae24ea4f1727f47f7020a7f41a445d0d29713774a18cd62e9a3ca9b8acfbdc",
+    "rst_attacker": "sha256:5102bb93c2a88e87df5235f71457f1626d27cfbee862a4392bd1578b0c8738e9",
+    "rst_recorder": "sha256:0cb26dd78573013e6f10ce83f8cdc3b2c12a44363f74a413594e0d49f4a9abe9"
+  },
+  "base_digests": {
+    "ubuntu_24_04": "ubuntu@sha256:534baea6a22c03a63003dbc8dbe78fe34bc0d7e595d9a9dc9834884ff530eb55",
+    "python_3_12_slim": "python@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b",
+    "alpine_3_20": "alpine@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc"
+  },
+  "attacker_pip_freeze": [
+    "cffi==2.1.1",
+    "cryptography==44.0.0",
+    "pycparser==3.12"
+  ],
+  "netem_apk_versions": [
+    "bash-5.2.26-r0 x86_64 {bash} (GPL-3.0-or-later) [installed]",
+    "iproute2-6.9.0-r0 x86_64 {iproute2} (GPL-2.0-or-later) [installed]",
+    "iproute2-minimal-6.9.0-r0 x86_64 {iproute2} (GPL-2.0-or-later) [installed]",
+    "iproute2-ss-6.9.0-r0 x86_64 {iproute2} (GPL-2.0-or-later) [installed]",
+    "iproute2-tc-6.9.0-r0 x86_64 {iproute2} (GPL-2.0-or-later) [installed]"
+  ],
+  "host": {
+    "os": "Fedora Linux 44 (Workstation Edition)",
+    "kernel": "7.2.7-200.fc44.x86_64",
+    "cpu_model": "AMD Ryzen 5 5600H with Radeon Graphics",
+    "cpu_count": 12,
+    "mem_total_kb": 32164344,
+    "loadavg_start": [
+      6.31005859375,
+      5.712890625,
+      5.03759765625
+    ]
+  },
+  "docker_engine": "29.10.0",
+  "docker_compose": "5.0.2",
+  "egress": "internal:true bridge rstest 10.213.0.0/24, no published ports, runner target allowlist",
+  "pinned_at": "2026-12-15T20:39:46.259089+03:00",
+  "condition": "b0-baseline-r10",
+  "bind": "secured",
+  "auth_required": 0,
+  "netem_profile": "",
+  "attack": "",
+  "attack_args": "",
+  "insider": false,
+  "duration_s": 60,
+  "seed": 2567,
+  "warmup_s": 10,
+  "window_end_s": 40,
+  "t0_wall": 1797356386.3665397,
+  "warmup_end_wall": 1797356396.401993,
+  "window_end_wall": 1797356426.3990247,
+  "run_end_wall": 1797356448.411749,
+  "loadavg_end": "5.45,5.60,5.04"
+}

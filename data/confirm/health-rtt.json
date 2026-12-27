@@ -1,0 +1,11 @@
+{
+  "robot_health_rtt_ms": {
+    "median": 0.75,
+    "p95": 0.86
+  },
+  "console_health_rtt_ms": {
+    "median": 0.73
+  },
+  "lab_default_password": false,
+  "expectation": "robot median ~1 ms (PBKDF2 short-circuited), lab_default_password false"
+}

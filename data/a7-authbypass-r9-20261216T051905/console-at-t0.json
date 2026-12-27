@@ -1,0 +1,35 @@
+{
+  "ok": true,
+  "role": "console",
+  "package": "raven-console-link",
+  "robot_host": "10.213.0.20",
+  "frames": 1779,
+  "control_sent": 337,
+  "video": {
+    "running": true,
+    "enabled": true,
+    "mode": "live",
+    "frames": 1779,
+    "fps": 520.482,
+    "sink": "null",
+    "ui": "none",
+    "srt": "srt://10.213.0.20:9000",
+    "latency_ms": 80,
+    "last_error": ""
+  },
+  "control": {
+    "target": "10.213.0.20:36010",
+    "protocol": "r2c1",
+    "source": "script",
+    "engaged": true,
+    "sent": 337,
+    "errors": 0,
+    "last_sequence": 337
+  },
+  "auth": {
+    "required": true,
+    "authenticated": true,
+    "surgeon": "surgeon",
+    "last_error": ""
+  }
+}

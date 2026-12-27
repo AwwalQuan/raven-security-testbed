@@ -1,0 +1,10 @@
+# Override for pilot check 1 controlled confirmation: provision a surgeons
+# file WITHOUT the lab default username, so still_lab_default() short-circuits
+# before PBKDF2. Used only by scripts/confirm_health_rtt.sh, never by the
+# campaign conditions.
+services:
+  robot-link:
+    environment:
+      SURGEON_FILE: /etc/raven-robot-link/surgeons
+    volumes:
+      - ../data/confirm/surgeons:/etc/raven-robot-link/surgeons:ro

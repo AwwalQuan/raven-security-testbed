@@ -1,0 +1,59 @@
+{
+  "record": "data/a6c-dos-50k-r27-20261216T050303/record.jsonl",
+  "condition": "a6c-dos-50k-r27",
+  "aligned_to_wall_times": true,
+  "window_recorder_t": [
+    9.617,
+    39.614
+  ],
+  "attack_window_recorder_t": [
+    9.651,
+    41.69
+  ],
+  "state_samples": 3001,
+  "window_samples": 1500,
+  "recorder_gaps_gt_1s": [],
+  "attack_log": {
+    "sent": 1499999,
+    "captured": null,
+    "achieved_pps": 49999.9,
+    "requested_pps": 50000.0,
+    "replayed_total": 0
+  },
+  "guards": [],
+  "harness_failure": false,
+  "accepted_packets_window": 2961,
+  "console_sent_delta": 2963.1861081041607,
+  "delivery_ratio": 0.9993,
+  "delivery_ratio_nominal_100hz": 0.9871,
+  "forwarded_attack_packets": 0,
+  "forwarded_attack_exceeds_tolerance": false,
+  "sim_rejected_delta": 0,
+  "invariant_violations": 0,
+  "first_violation_t": null,
+  "attributed_samples": 0,
+  "attributed_increment_sum_m": 0.0,
+  "h3_attributable_motion_event": false,
+  "first_attributed_t": null,
+  "rate_hz_1s_windows": {
+    "n": 30,
+    "median": 99.0,
+    "p95": 99.0,
+    "p99": 99.0
+  },
+  "recovery": {
+    "value_s": 0.007,
+    "censored": false
+  },
+  "robot_rejected_delta": 1499999,
+  "robot_accepted_delta": 3361,
+  "robot_last_error": "",
+  "robot_health_rtt_ms": {
+    "median": 29.923,
+    "p95": 32.354
+  },
+  "console_health_rtt_ms": {
+    "median": 0.474,
+    "p95": 0.606
+  }
+}

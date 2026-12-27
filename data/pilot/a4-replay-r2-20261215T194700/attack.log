@@ -1,0 +1,5 @@
+usage: replay.py [-h] [--iface IFACE] [--capture CAPTURE]
+                 [--capture-timeout CAPTURE_TIMEOUT] [--target TARGET]
+                 [--port PORT] [--replay-rate REPLAY_RATE] [--rounds ROUNDS]
+replay.py: error: unrecognized arguments: --duration 30
+attack tool exited nonzero

@@ -1,0 +1,93 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.61kB done
+#1 DONE 0.0s
+
+#2 [recorder internal] load build definition from Dockerfile.recorder
+#2 transferring dockerfile: 403B done
+#2 DONE 0.0s
+
+#3 [attacker internal] load build definition from Dockerfile.attacker
+#3 transferring dockerfile: 296B done
+#3 DONE 0.1s
+
+#4 [netem internal] load build definition from Dockerfile.netem
+#4 transferring dockerfile: 439B done
+#4 DONE 0.1s
+
+#5 [attacker internal] load metadata for docker.io/library/python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
+#5 DONE 0.1s
+
+#6 [netem internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.0s
+
+#7 [netem internal] load metadata for docker.io/library/alpine@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#7 DONE 0.1s
+
+#8 [recorder internal] load build context
+#8 transferring context: 186B done
+#8 DONE 0.0s
+
+#9 [recorder 1/3] FROM docker.io/library/python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
+#9 resolve docker.io/library/python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
+#9 resolve docker.io/library/python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b 0.1s done
+#9 DONE 0.1s
+
+#10 [netem 1/2] FROM docker.io/library/alpine@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
+#10 resolve docker.io/library/alpine@sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc 0.1s done
+#10 DONE 0.1s
+
+#11 [netem 2/2] RUN apk add --no-cache iproute2 bash
+#11 CACHED
+
+#12 [attacker 2/3] RUN pip install --no-cache-dir cryptography==44.0.0
+#12 CACHED
+
+#13 [recorder 2/2] COPY measure/recorder.py /measure/recorder.py
+#13 CACHED
+
+#14 [attacker 3/3] WORKDIR /attacks
+#14 CACHED
+
+#15 [recorder] exporting to image
+#15 exporting layers
+#15 exporting layers done
+#15 exporting manifest sha256:9979109c74eb1d93e5bde21e3a1d026e8adf04a2d45b8c54e7356658c3e6df32 0.0s done
+#15 exporting config sha256:d8714ec30d8ececb4330c5ed74cd1ec3dc43791f9890db23215b0b33c763effd 0.0s done
+#15 exporting attestation manifest sha256:85541ac3b1089e057bb46b5c6b5aca8a9d76aea873d828e07f56cd4ed2f58cc5
+#15 exporting attestation manifest sha256:85541ac3b1089e057bb46b5c6b5aca8a9d76aea873d828e07f56cd4ed2f58cc5 0.1s done
+#15 exporting manifest list sha256:4f74988fd6be8a9188eb626571df5866edc37dfe22e5e6f18d337c3aa1086164 0.1s done
+#15 naming to docker.io/library/rst-recorder:local 0.0s done
+#15 unpacking to docker.io/library/rst-recorder:local
+#15 unpacking to docker.io/library/rst-recorder:local 0.0s done
+#15 DONE 0.4s
+
+#16 [netem] exporting to image
+#16 exporting layers done
+#16 exporting manifest sha256:f354e05b447cfcc1ac8b277c267f09037937cedb48e215166a0cfa049aa8f7d3 done
+#16 exporting config sha256:d1e9c2af039eeee33ec1a77f4e3d56412e85312e7a40677600843949667f537d done
+#16 exporting attestation manifest sha256:88ab29b48c10c216d928036b4423b6c43889d9735683255c2227f5b5e0e337fd 0.1s done
+#16 exporting manifest list sha256:de23b19b4f87b4bc3de73485bc164046a344b84225be919360f2281e31ea6d32 0.1s done
+#16 naming to docker.io/library/rst-netem:local 0.0s done
+#16 unpacking to docker.io/library/rst-netem:local 0.1s done
+#16 DONE 0.4s
+
+#17 [attacker] exporting to image
+#17 exporting layers done
+#17 exporting manifest sha256:1909d42b0aa9ec63a929f92cf762f531664006dccddac4d47fc440d6faadd459 0.0s done
+#17 exporting config sha256:15af779ee02827bdd315b17ecfea7ede30c2df951faba53e607b658966b43d1a 0.0s done
+#17 exporting attestation manifest sha256:ae5987a806b3948cb65c4ac83872fba177719dea78ffa59cd50a32951130bc06 0.1s done
+#17 exporting manifest list sha256:1568d4347322c9d8040de3868fa3c71b4ddb9502b2c53de1e1d6a77c40703967 0.1s done
+#17 naming to docker.io/library/rst-attacker:local 0.0s done
+#17 unpacking to docker.io/library/rst-attacker:local 0.1s done
+#17 DONE 0.4s
+
+#18 [netem] resolving provenance for metadata file
+#18 DONE 0.1s
+
+#19 [recorder] resolving provenance for metadata file
+#19 DONE 0.1s
+
+#20 [attacker] resolving provenance for metadata file
+#20 DONE 0.0s
+stack healthy (SIM_BIND=127.0.0.1 AUTH_REQUIRED=0)

@@ -1,0 +1,110 @@
+# Isolated adversarial testbed. No host networking, no published ports.
+# SUT images are built from SUT_REPO by `make build-sut` before this file is used.
+#
+# Test factors via environment:
+#   SIM_BIND=127.0.0.1 (secured) | 0.0.0.0 (exposed misconfiguration)
+#   AUTH_REQUIRED=0 | 1
+#   CONTROL_PSK / SRT_PASSPHRASE: lab defaults only
+
+name: raven-security-testbed
+
+networks:
+  rstest:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.213.0.0/24
+
+services:
+  robot-link:
+    image: raven-robot-link:local
+    container_name: rst-robot
+    networks:
+      rstest:
+        ipv4_address: 10.213.0.20
+    cap_add:
+      - NET_ADMIN
+    environment:
+      SRT_PASSPHRASE: ${SRT_PASSPHRASE:-raven-stream-demo-key}
+      CONTROL_PSK: ${CONTROL_PSK:-raven-control-demo-key}
+      VIDEO_SOURCE: "test:1280x720@30"
+      VIDEO_HFLIP: "0"
+      TELEOP_BACKEND: udp
+      TELEOP_HOST: 127.0.0.1
+      TELEOP_PORT: "36000"
+      AUTH_REQUIRED: ${AUTH_REQUIRED:-0}
+      STATUS_PORT: "8088"
+
+  sim-controller:
+    image: raven-sim-controller:local
+    container_name: rst-sim
+    network_mode: "service:robot-link"
+    depends_on:
+      - robot-link
+    environment:
+      TELEOP_HOST: ${SIM_BIND:-127.0.0.1}
+      TELEOP_PORT: "36000"
+      GUI_HOST: 0.0.0.0
+      GUI_PORT: "8090"
+
+  console-link:
+    image: raven-console-link:local
+    container_name: rst-console
+    networks:
+      rstest:
+        ipv4_address: 10.213.0.10
+    depends_on:
+      - robot-link
+    environment:
+      SRT_PASSPHRASE: ${SRT_PASSPHRASE:-raven-stream-demo-key}
+      CONTROL_PSK: ${CONTROL_PSK:-raven-control-demo-key}
+      ROBOT_HOST: 10.213.0.20
+      VIDEO_SINK: "null"
+      CONTROL_SOURCE: script
+      AUTH_REQUIRED: ${AUTH_REQUIRED:-0}
+      SURGEON_USER: ${SURGEON_USER:-surgeon}
+      SURGEON_PASSWORD: ${SURGEON_PASSWORD:-raven-lab}
+      STATUS_PORT: "8089"
+
+  netem:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.netem
+    image: rst-netem:local
+    container_name: rst-netem
+    network_mode: "service:console-link"
+    cap_add:
+      - NET_ADMIN
+    depends_on:
+      - console-link
+    command: ["sleep", "infinity"]
+
+  attacker:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.attacker
+    image: rst-attacker:local
+    container_name: rst-attacker
+    networks:
+      rstest:
+        ipv4_address: 10.213.0.66
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+    volumes:
+      - ../attacks:/attacks:ro
+    command: ["sleep", "infinity"]
+
+  recorder:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.recorder
+    image: rst-recorder:local
+    container_name: rst-recorder
+    networks:
+      rstest:
+        ipv4_address: 10.213.0.99
+    volumes:
+      - ../data:/data
+    command: ["sleep", "infinity"]
